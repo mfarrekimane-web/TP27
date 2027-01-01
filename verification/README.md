@@ -1,0 +1,2 @@
+# Vérification SQL isolée
+StockLockCheck utilise 50 opérations sur connexions H2 indépendantes avec verrou SELECT FOR UPDATE, comme le verrou pessimiste JPA. Il démontre le mécanisme SQL dans une seule JVM, pas la charge HTTP Docker multi-instances. Les scripts loadtest.ps1 et loadtest.sh vérifient cette dernière après le démarrage du stack.

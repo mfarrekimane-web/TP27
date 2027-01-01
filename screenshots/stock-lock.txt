@@ -1,0 +1,7 @@
+Test SQL H2 : verrou SELECT FOR UPDATE, connexions independantes
+Stock initial : 10
+Emprunts concurrents : 50
+Succes : 10
+Refus : 40
+Stock final : 0
+INVARIANT VALIDE : le stock ne devient pas negatif

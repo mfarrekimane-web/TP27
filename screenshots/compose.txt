@@ -1,0 +1,7 @@
+WARNING: Error loading config file: open [utilisateur]\.docker\config.json: Access is denied.
+WARNING: Error loading config file: open [utilisateur]\.docker\config.json: Access is denied.
+mysql
+pricing-service
+book-1
+book-2
+book-3

@@ -1,0 +1,66 @@
+x-book: &book
+  build: ./book-service
+  environment: &book-env
+    SPRING_PROFILES_ACTIVE: docker
+    MYSQL_HOST: mysql
+    MYSQL_PASSWORD: ${MYSQL_PASSWORD:-book-lab-pass}
+    PRICING_URL: http://pricing-service:8082
+  depends_on:
+    mysql:
+      condition: service_healthy
+    pricing-service:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD","curl","-fsS","http://localhost:8081/actuator/health/readiness"]
+    interval: 10s
+    timeout: 4s
+    retries: 30
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-book-root-local}
+      MYSQL_DATABASE: books
+      MYSQL_USER: bookuser
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-book-lab-pass}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - books_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  pricing-service:
+    build: ./pricing-service
+    ports:
+      - "127.0.0.1:8082:8082"
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://localhost:8082/actuator/health/readiness"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  book-1:
+    <<: *book
+    environment:
+      <<: *book-env
+      INSTANCE_ID: book-1
+    ports:
+      - "127.0.0.1:8081:8081"
+  book-2:
+    <<: *book
+    environment:
+      <<: *book-env
+      INSTANCE_ID: book-2
+    ports:
+      - "127.0.0.1:8083:8081"
+  book-3:
+    <<: *book
+    environment:
+      <<: *book-env
+      INSTANCE_ID: book-3
+    ports:
+      - "127.0.0.1:8084:8081"
+volumes:
+  books_data:

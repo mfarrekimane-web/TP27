@@ -1,0 +1,51 @@
+Accès refusé.
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] pricing-service                                                    [jar]
+[INFO] book-service                                                       [jar]
+[INFO] tp27                                                               [pom]
+[INFO] 
+[INFO] ---------------------< ma.projet:pricing-service >----------------------
+[INFO] Building pricing-service 1.0.0                                     [1/3]
+[INFO]   from pricing-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ pricing-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ pricing-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] -----------------------< ma.projet:book-service >-----------------------
+[INFO] Building book-service 1.0.0                                        [2/3]
+[INFO]   from book-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ book-service ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ book-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] ---------------------------< ma.projet:tp27 >---------------------------
+[INFO] Building tp27 1.0                                                  [3/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] pricing-service 1.0.0 .............................. SUCCESS [  2.374 s]
+[INFO] book-service 1.0.0 ................................. SUCCESS [  1.674 s]
+[INFO] tp27 1.0 ........................................... SUCCESS [  0.002 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.747 s
+[INFO] Finished at: 2027-01-01T17:04:44Z
+[INFO] ------------------------------------------------------------------------
